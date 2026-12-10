@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072626-15B4-HanceTwentyFourCellPreparationThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $e_1,\\ldots,e_4$ be the standard basis of $\\mathbb{R}^4$. The 24-cell has vertex set\n$$V=\\{\\pm e_i:1\\le i\\le 4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.$$\nTake the 12 sharp binary questions along the directions $Q$ consisting of the four $e_i$ and the eight $s/2$ with $s_1=1$. At visibility $\\lambda\\in[0,1]$, the preparation indexed by $x\\in V$ has vector $\\lambda x$. Its outcome probability for $n\\in Q$ and $b\\in\\{-1,1\\}$ is\n$$p_\\lambda(b\\mid n,x)=\\frac{1+b\\lambda\\,n\\cdot x}{2}.$$\n\nA preparation-noncontextual model consists of a measurable space $\\Omega$, a probability measure $\\mu_x$ for each $x\\in V$, and measurable response functions $\\xi_{n,b}\\colon\\Omega\\to[0,1]$ satisfying\n$$\\xi_{n,+1}+\\xi_{n,-1}=1,\\qquad\n\\int_\\Omega \\xi_{n,b}\\,\\mathrm{d}\\mu_x=p_\\lambda(b\\mid n,x).$$\nFor every pair of probability weights $\\alpha,\\beta$ on $V$, if\n$$\\sum_{x\\in V}\\alpha_x p_\\lambda(b\\mid n,x)=\\sum_{x\\in V}\\beta_x p_\\lambda(b\\mid n,x)$$\nfor every $n\\in Q$ and $b\\in\\{-1,1\\}$, then $\\sum_{x\\in V}\\alpha_x\\mu_x=\\sum_{x\\in V}\\beta_x\\mu_x$ as measures.\n\nEstablish the exact threshold by proving that for every $\\lambda\\in[0,1]$, such a model exists if and only if $\\lambda\\le\\tfrac12$.",
+          "title": "Exact preparation-noncontextuality threshold for the 24-cell (Hance)",
+          "value": "The exact threshold identifies which levels of depolarization permit a single preparation-noncontextual model for the full 24-cell. It includes the endpoint $\\lambda=1/2$ and the complete collapse of the preparations at $\\lambda=0$."
+        },
+        "zh": {
+          "statement": "设 $e_1,\\ldots,e_4$ 为 $\\mathbb{R}^4$ 的标准基。24 胞体的顶点集为\n$$V=\\{\\pm e_i:1\\le i\\le 4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.$$\n用四个 $e_i$ 和满足 $s_1=1$ 的八个 $s/2$ 组成方向集 $Q$，沿每个方向取一个尖锐二值测量。可见度为 $\\lambda\\in[0,1]$ 时，标记为 $x\\in V$ 的制备对应向量 $\\lambda x$。对 $n\\in Q$ 和 $b\\in\\{-1,1\\}$，结果概率为\n$$p_\\lambda(b\\mid n,x)=\\frac{1+b\\lambda\\,n\\cdot x}{2}.$$\n\n制备非情境模型由一个可测空间 $\\Omega$、每个 $x\\in V$ 的概率测度 $\\mu_x$ 和可测响应函数 $\\xi_{n,b}\\colon\\Omega\\to[0,1]$ 组成，满足\n$$\\xi_{n,+1}+\\xi_{n,-1}=1,\\qquad\n\\int_\\Omega \\xi_{n,b}\\,\\mathrm{d}\\mu_x=p_\\lambda(b\\mid n,x).$$\n对 $V$ 上任意两组概率权重 $\\alpha,\\beta$，若每个 $n\\in Q$ 和 $b\\in\\{-1,1\\}$ 都满足\n$$\\sum_{x\\in V}\\alpha_x p_\\lambda(b\\mid n,x)=\\sum_{x\\in V}\\beta_x p_\\lambda(b\\mid n,x),$$\n则两种混合制备给出的本体测度相等，即 $\\sum_{x\\in V}\\alpha_x\\mu_x=\\sum_{x\\in V}\\beta_x\\mu_x$。\n\n确定精确阈值。证明对每个 $\\lambda\\in[0,1]$，存在这样的模型当且仅当 $\\lambda\\le\\tfrac12$。",
+          "title": "24 胞体制备非情境性的精确阈值（Hance）",
+          "value": "精确阈值刻画了在哪些退极化程度下，一个制备非情境模型能够覆盖整个 24 胞体。结论包括临界点 $\\lambda=1/2$，也包括所有制备在 $\\lambda=0$ 时退化为同一操作等价类的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonte R. Hance"
+        ],
+        "locator": "arXiv:2609.10078v1. Printed and PDF p. 4, left column, “Polytopes, quasiprobabilities and contextuality,” paragraph beginning “The 24-cell subtheory is therefore preparation contextual” after Eq. (2). The clause reads “whether its further equivalences lower the threshold” (main.tex, line 182 in the archive).",
+        "path": "README.md",
+        "prior_credit": "Hance proves the hexagon obstruction above visibility 2/3 and asks whether the further preparation equivalences lower the threshold for the full 24-cell. TrureTuring’s D5.S3.QuantumContext.HanceTwentyFourCellThreshold.result proves the exact if-and-only-if threshold at 1161e97e2525bf5f234321685d4420c8c52f30a4, including attainment at 1/2.",
+        "revision": "4e2e953cf63fca201355984fef14d100ac9377b6",
+        "sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1"
+      },
+      "state": "preparing",
+      "target_digest": "84c8ee0a1719cdcd38c1e74038bab2019ef46259df76f4ac3d26b9e324a2837d"
+    }
+  }
 }
