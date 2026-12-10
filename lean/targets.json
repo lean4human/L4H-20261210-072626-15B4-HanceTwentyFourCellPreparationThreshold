@@ -24,6 +24,30 @@
           "value": "精确阈值刻画了在哪些退极化程度下，一个制备非情境模型能够覆盖整个 24 胞体。结论包括临界点 $\\lambda=1/2$，也包括所有制备在 $\\lambda=0$ 时退化为同一操作等价类的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero all preparations have the same operational statistics, so every pair of probability mixtures requires equality of ontic measures. One half is attained and visibility one is included in the obstruction range.",
+        "correspondence": {
+          "conclusion": "The target asserts an if and only if for all allowed visibilities. It gives existence at and below one half and rules it out above one half.",
+          "correspondence": "The exact value one half answers the original comparison with two thirds. The definitions and quantified equivalence condition retain the full preparation scenario in the cited question.",
+          "definitions": "The paper’s three frames supply the vertices and twelve binary axes. The n-ball sharp effects and the contraction of preparations give the affine probabilities.",
+          "hypotheses": "Visibility is a real number from zero to one. Every vertex and both outcomes of every frame question are included, with arbitrary convex preparation mixtures and measurable stochastic response functions.",
+          "reviewer": "site-review-tck176-lVO6a05bMjvipprVbPaLf4bEU-iV0i5ti3d4",
+          "scope": "The result concerns preparation noncontextuality in the finite frame-question subtheory and its classical mixtures. The same paragraph separately poses measurement contextuality.",
+          "source_statement": "The first open clause after Eq. (2) on page 4 of arXiv:2609.10078v1 asks whether the full preparation equivalences lower the two-thirds hexagon threshold."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines the full model. Hance supplies the operational scenario and hexagon bound. The fixed TrureTuring theorem supplies the exact answer cited separately in the solution adapter.",
+        "domains": "Real four-dimensional coordinates describe the vertices and directions. The visibility is in the closed real unit interval, and existence uses measurable ontic carriers in the indicated arbitrary universe.",
+        "evidence": {
+          "audit_sha256": "e7e8e04b9de38112d6648689bfdfe19f4514be7e16d98d3658cc8a6ce491bc10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad724666d15715421cd047bd006d65184e0ac560f8ae06bb16844fde5fb72262"
+        },
+        "nonvacuity": "The visibility range contains the two endpoints and the interior threshold. There are twenty-four vertex indices and twelve question indices, and the equivalence condition applies to distinct antipodal midpoint preparations.",
+        "preparer": "site-publication-4e2e953cf63fca201355984fef14d100ac9377b6",
+        "reviewer": "site-review-tck176-lVO6a05bMjvipprVbPaLf4bEU-iV0i5ti3d4",
+        "source_sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1",
+        "target_digest": "84c8ee0a1719cdcd38c1e74038bab2019ef46259df76f4ac3d26b9e324a2837d"
+      },
       "source": {
         "authors": [
           "Jonte R. Hance"
@@ -34,7 +58,7 @@
         "revision": "4e2e953cf63fca201355984fef14d100ac9377b6",
         "sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84c8ee0a1719cdcd38c1e74038bab2019ef46259df76f4ac3d26b9e324a2837d"
     }
   }

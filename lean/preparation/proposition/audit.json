@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two summands are disjoint because every half-sign vector has four nonzero coordinates.",
+      "clause": "vertices",
+      "conclusion": "The vertex map represents all and exactly the union of the three frames in the paper.",
+      "definitions": "The first summand gives the eight signed coordinate axes. The second gives the sixteen sign vectors divided by two.",
+      "dependencies": "The coordinate enumeration is supplied by Fin 4, Bool, and their products and sum in Mathlib.",
+      "hypotheses": "The ambient vector coordinates are real. The signs are represented by Boolean values giving plus or minus one.",
+      "nonvacuity": "Each coordinate basis vector appears, and all sixteen sign tuples yield distinct vertices.",
+      "quantifiers": "The index runs over four axis choices with two signs and over every tuple of four signs.",
+      "scope_and_credit": "Hance defines frames A, B and C on page 3. The two half-sign parity classes together constitute the second summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-first-coordinate convention selects one representative even when the remaining three signs are all negative.",
+      "clause": "sharp_questions",
+      "conclusion": "The full question set represents precisely the twelve binary axis questions selected from the three frames.",
+      "definitions": "The first coordinate is positive in each half-sign representative. Opposite directions interchange their two outcome labels.",
+      "dependencies": "The question map uses finite coordinates and the same sign function as the vertex and effect definitions.",
+      "hypotheses": "The two outcomes of every question are present, with true and false encoding plus one and minus one.",
+      "nonvacuity": "The four coordinate questions occur explicitly and determine all coordinates whenever visibility is positive.",
+      "quantifiers": "Every question index gives either one of four positive axis directions or one of eight half-sign directions.",
+      "scope_and_credit": "The n-ball section defines sharp questions along unit vectors, and Theorem 6 selects the twelve frame questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Visibility zero gives one half for both outcomes. Visibility one gives the sharp-effect statistics at the original vertex.",
+      "clause": "noisy_statistics",
+      "conclusion": "A point preparation has the stated one-half affine probability, and statistics average it with the specified preparation weights.",
+      "definitions": "The noisy state is the vertex multiplied by visibility. The four-coordinate dot product gives the sharp-effect probability.",
+      "dependencies": "The frozen statistics sum casts nonnegative real weights to real numbers before evaluating the finite average.",
+      "hypotheses": "The same real visibility in the closed interval from zero to one is used in every probability of a model.",
+      "nonvacuity": "The two probabilities sum to one and lie in the unit interval because the two vectors have unit norm.",
+      "quantifiers": "At each fixed visibility the formula ranges over every vertex, question and signed outcome.",
+      "scope_and_credit": "Page 2 supplies the sharp-effect formula. The paragraph around Eq. (2) supplies the contraction of the state vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Responses of zero and one are permitted, as are intermediate probabilities and responses at visibility zero.",
+      "clause": "ontological_model",
+      "conclusion": "The integral equation reproduces every sharp probability and the responses form a binary probability distribution at each ontic point.",
+      "definitions": "The ontic carrier is an arbitrary measurable space. Real-valued measurable responses are in the unit interval by nonnegativity and normalization.",
+      "dependencies": "Mathlib supplies Measure, IsProbabilityMeasure and the integral, and the candidate model fixes a single measurable-space structure.",
+      "hypotheses": "Each preparation is a countably additive probability measure. Bounded measurable responses are integrable against it.",
+      "nonvacuity": "A probability measure of total mass one on the space is required for each of the twenty-four preparations.",
+      "quantifiers": "A model carries one probability measure for each vertex and one response for each direction and outcome, with pointwise normalization.",
+      "scope_and_credit": "Appendix C uses ontic distributions and response probabilities. The archive spells out the general measurable-space interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Response values at either endpoint of the unit interval are permitted, and arbitrary intermediate probabilities are permitted as well.",
+      "clause": "model_assumptions",
+      "conclusion": "A candidate with any measurable carrier and stochastic responses is included whenever it satisfies the remaining reproduction and equivalence conditions.",
+      "definitions": "Lean uses Mathlib measures, which are countably additive. The response field assigns a measurable real-valued function to each outcome.",
+      "dependencies": "The structure takes a MeasurableSpace instance, and hanceTwentyFourCellAdmissible quantifies over the carrier and that instance.",
+      "hypotheses": "The model asks for nonnegative normalized responses, thereby allowing any pointwise probabilities in the unit interval.",
+      "nonvacuity": "A single-point measurable space with its Dirac probability measure illustrates the permitted measure type and admits constant stochastic responses.",
+      "quantifiers": "The space and its measurable structure are existentially chosen, and a probability measure is assigned to every vertex.",
+      "scope_and_credit": "The fixed archive gives the arbitrary-space and stochastic-response conventions for the preparation model used in the threshold question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses, midpoint mixtures and mixtures of larger support all satisfy the weight interface when they have total mass one.",
+      "clause": "preparation_equivalence",
+      "conclusion": "Equality of all operational probabilities implies equality of the corresponding measures on the full measurable space.",
+      "definitions": "Statistics are ordinary finite convex sums and the ontic mixture is the corresponding finite sum of scaled measures.",
+      "dependencies": "The implication uses hanceTwentyFourCellStatistics and hanceTwentyFourCellMixture, defined in the preceding finite sums.",
+      "hypotheses": "Both normalized weight families are evaluated against the same visibility and the same measurement probabilities.",
+      "nonvacuity": "The different antipodal midpoint mixtures provide examples of operationally equal inputs at every visibility.",
+      "quantifiers": "Both weight families range over all vertex-indexed nonnegative functions of total mass one. The statistical equality ranges over all directions and outcomes.",
+      "scope_and_credit": "Eq. (2) uses the hexagon equivalences. The page 4 threshold question asks about the further equivalences on the full vertex set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights concentrated at a single question recover each sharp input, and zero weights contribute zero to the average.",
+      "clause": "classical_question_mixtures",
+      "conclusion": "Equality for all sharp questions gives equality for their mixtures by linearity. Reproduction extends by linearity of the integral.",
+      "definitions": "For a fixed outcome the response of a random choice of question is the weighted average of the constituent responses.",
+      "dependencies": "The reproduce field supplies the generator equations, and the noncontextual field compares the statistics on every generator.",
+      "hypotheses": "The mixture weights sum to one and the same randomization rule is used for operational probabilities and ontic responses.",
+      "nonvacuity": "A fair randomization between any two of the twelve questions is an example of the stated classical extension.",
+      "quantifiers": "The statistics and responses extend to every finite classical mixture of the sharp questions with probability weights.",
+      "scope_and_credit": "Theorem 6 includes mixtures of the frame questions. Hance poses measurement contextuality as an independent question on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint zero belongs to the domain and is evaluated directly by the same formulas and equivalence implication.",
+      "clause": "zero_visibility",
+      "conclusion": "Every pair of normalized preparation mixtures must have equal measures at this boundary.",
+      "definitions": "Multiplication by zero removes the signed dot product, leaving the constant probability one half for each vertex.",
+      "dependencies": "The statistics and the noncontextual field are evaluated at the same lambda parameter without any division by lambda.",
+      "hypotheses": "Weight normalization is retained when the visibility is set to zero, so averaging the constant leaves it unchanged.",
+      "nonvacuity": "There are distinct point-mass weight families with equal operational probabilities at zero visibility.",
+      "quantifiers": "At visibility zero the probability equality holds for every pair of normalized preparation weight families and every outcome.",
+      "scope_and_credit": "The zero boundary follows from Hance’s sharp-effect formula under the stated contraction and is covered by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes attainment at one half and at zero, and the obstruction applies to visibility one.",
+      "clause": "exact_threshold",
+      "conclusion": "The forward implication excludes every visibility above one half. The converse supplies a model for each allowed visibility at most one half.",
+      "definitions": "Admissibility packages a measurable ontic space together with a model satisfying all the stated fields.",
+      "dependencies": "The frozen proposition depends on the model definition through admissibility. The separate fixed upstream theorem has the same two directions.",
+      "hypotheses": "The only visibility hypothesis is membership of the closed interval from zero to one. The model uses the full vertex and question sets.",
+      "nonvacuity": "The assertion is tested within a nonempty interval and states both existence and nonexistence for explicitly identified portions of it.",
+      "quantifiers": "Every real visibility in the closed interval is tested. Existence quantifies over a carrier and measurable structure in the chosen Lean universe.",
+      "scope_and_credit": "Hance’s page 4 question asks whether the two-thirds threshold drops. TrureTuring establishes the stronger exact value of one half.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad724666d15715421cd047bd006d65184e0ac560f8ae06bb16844fde5fb72262",
+  "repository": "lean4human/L4H-20261210-072626-15B4-HanceTwentyFourCellPreparationThreshold",
+  "reviewer_operation": "site-review-tck176-lVO6a05bMjvipprVbPaLf4bEU-iV0i5ti3d4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The checked clauses cover the full frame geometry, both signed outcomes, the contraction and sharp probabilities, arbitrary measurable ontic spaces with countably additive probabilities and stochastic responses, every convex preparation equivalence, the extension to classical question mixtures, and the zero-visibility boundary. They culminate in both directions of the exact threshold on the whole closed unit interval. This strengthens and answers the first open clause after Eq. (2) in Hance’s fixed paper version. The separate measurement-contextuality clause and the later composite questions have their own source coordinates.",
+  "source_digest": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1",
+  "target_id": "proposition"
+}
