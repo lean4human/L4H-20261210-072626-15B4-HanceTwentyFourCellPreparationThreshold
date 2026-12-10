@@ -4,7 +4,9 @@ import D5.S3.QuantumContext.HanceTwentyFourCellThreshold
 
 universe u
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+theorem wishpool_solution :
+    ∀ lambda : ℝ, lambda ∈ Set.Icc (0 : ℝ) 1 →
+      (hanceTwentyFourCellAdmissible.{u} lambda ↔ lambda ≤ 1 / 2) := by
   intro lambda hLambda
   refine Iff.trans ?_
     (D5.S3.QuantumContext.HanceTwentyFourCellThreshold.result.{u} lambda hLambda)
