@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $e_1,\\ldots,e_4$ be the standard basis of $\\mathbb{R}^4$. The 24-cell has vertex set\n$$V=\\{\\pm e_i:1\\le i\\le 4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.$$",
+      "id": "vertices",
+      "lean_fragment": "abbrev HanceTwentyFourCellSigns := Bool × Bool × Bool × Bool\nabbrev HanceTwentyFourCellVertex := (Fin 4 × Bool) ⊕ HanceTwentyFourCellSigns\nabbrev HanceTwentyFourCellQuestion := Fin 4 ⊕ (Bool × Bool × Bool)\n\nnoncomputable def hanceTwentyFourCellSign (b : Bool) : ℝ := if b then 1 else -1\n\ndef hanceTwentyFourCellBits (s : HanceTwentyFourCellSigns) : Fin 4 → Bool :=\n  ![s.1, s.2.1, s.2.2.1, s.2.2.2]\n\nnoncomputable def hanceTwentyFourCellVertex : HanceTwentyFourCellVertex → Fin 4 → ℝ\n  | .inl (i, b), j => if i = j then hanceTwentyFourCellSign b else 0\n  | .inr s, j => hanceTwentyFourCellSign (hanceTwentyFourCellBits s j) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the 12 sharp binary questions along the directions $Q$ consisting of the four $e_i$ and the eight $s/2$ with $s_1=1$.",
+      "id": "sharp_questions",
+      "lean_fragment": "noncomputable def hanceTwentyFourCellQuestion : HanceTwentyFourCellQuestion → Fin 4 → ℝ\n  | .inl i, j => if i = j then 1 else 0\n  | .inr s, j =>\n    ![(1 : ℝ) / 2, hanceTwentyFourCellSign s.1 / 2,\n      hanceTwentyFourCellSign s.2.1 / 2, hanceTwentyFourCellSign s.2.2 / 2] j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At visibility $\\lambda\\in[0,1]$, the preparation indexed by $x\\in V$ has vector $\\lambda x$. Its outcome probability for $n\\in Q$ and $b\\in\\{-1,1\\}$ is\n$$p_\\lambda(b\\mid n,x)=\\frac{1+b\\lambda\\,n\\cdot x}{2}.$$",
+      "id": "noisy_statistics",
+      "lean_fragment": "noncomputable def hanceTwentyFourCellDot (x y : Fin 4 → ℝ) : ℝ := ∑ i, x i * y i\n\nnoncomputable def hanceTwentyFourCellStatistics (lambda : ℝ)\n    (α : HanceTwentyFourCellVertex → ℝ≥0) (n : HanceTwentyFourCellQuestion) (b : Bool) : ℝ :=\n  ∑ x, (α x : ℝ) *\n    ((1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A preparation-noncontextual model consists of a measurable space $\\Omega$, a probability measure $\\mu_x$ for each $x\\in V$, and measurable response functions $\\xi_{n,b}\\colon\\Omega\\to[0,1]$ satisfying\n$$\\xi_{n,+1}+\\xi_{n,-1}=1,\\qquad\n\\int_\\Omega \\xi_{n,b}\\,\\mathrm{d}\\mu_x=p_\\lambda(b\\mid n,x).$$",
+      "id": "ontological_model",
+      "lean_fragment": "structure HanceTwentyFourCellModel (lambda : ℝ) (Ω : Type*) [MeasurableSpace Ω] where\n  preparation : HanceTwentyFourCellVertex → Measure Ω\n  probability : ∀ x, IsProbabilityMeasure (preparation x)\n  response : HanceTwentyFourCellQuestion → Bool → Ω → ℝ\n  measurable : ∀ n b, Measurable (response n b)\n  nonnegative : ∀ n b ω, 0 ≤ response n b ω\n  normalized : ∀ n ω, response n true ω + response n false ω = 1\n  reproduce : ∀ x n b, ∫ ω, response n b ω ∂preparation x =\n    (1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measurable space is arbitrary and the probability measures are countably additive. The responses may be stochastic.",
+      "id": "model_assumptions",
+      "lean_fragment": "structure HanceTwentyFourCellModel (lambda : ℝ) (Ω : Type*) [MeasurableSpace Ω] where\n  preparation : HanceTwentyFourCellVertex → Measure Ω\n  probability : ∀ x, IsProbabilityMeasure (preparation x)\n  response : HanceTwentyFourCellQuestion → Bool → Ω → ℝ\n  measurable : ∀ n b, Measurable (response n b)\n  nonnegative : ∀ n b ω, 0 ≤ response n b ω\n  normalized : ∀ n ω, response n true ω + response n false ω = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of probability weights $\\alpha,\\beta$ on $V$, if\n$$\\sum_{x\\in V}\\alpha_x p_\\lambda(b\\mid n,x)=\\sum_{x\\in V}\\beta_x p_\\lambda(b\\mid n,x)$$\nfor every $n\\in Q$ and $b\\in\\{-1,1\\}$, then $\\sum_{x\\in V}\\alpha_x\\mu_x=\\sum_{x\\in V}\\beta_x\\mu_x$ as measures.",
+      "id": "preparation_equivalence",
+      "lean_fragment": "  noncontextual : ∀ α β : HanceTwentyFourCellVertex → ℝ≥0,\n    (∑ x, α x) = 1 → (∑ x, β x) = 1 →\n    (∀ n b, hanceTwentyFourCellStatistics lambda α n b =\n      hanceTwentyFourCellStatistics lambda β n b) →\n    hanceTwentyFourCellMixture α preparation = hanceTwentyFourCellMixture β preparation",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subtheory includes all convex preparation mixtures, and classical mixtures of the sharp questions extend the outcome probabilities and responses by linearity.",
+      "id": "classical_question_mixtures",
+      "lean_fragment": "  reproduce : ∀ x n b, ∫ ω, response n b ω ∂preparation x =\n    (1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2\n  noncontextual : ∀ α β : HanceTwentyFourCellVertex → ℝ≥0,\n    (∑ x, α x) = 1 → (∑ x, β x) = 1 →\n    (∀ n b, hanceTwentyFourCellStatistics lambda α n b =\n      hanceTwentyFourCellStatistics lambda β n b) →\n    hanceTwentyFourCellMixture α preparation = hanceTwentyFourCellMixture β preparation",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operational equivalences are evaluated at the given $\\lambda$, so at $\\lambda=0$ they include every pair of preparation mixtures.",
+      "id": "zero_visibility",
+      "lean_fragment": "noncomputable def hanceTwentyFourCellStatistics (lambda : ℝ)\n    (α : HanceTwentyFourCellVertex → ℝ≥0) (n : HanceTwentyFourCellQuestion) (b : Bool) : ℝ :=\n  ∑ x, (α x : ℝ) *\n    ((1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the exact threshold by proving that for every $\\lambda\\in[0,1]$, such a model exists if and only if $\\lambda\\le\\tfrac12$.",
+      "id": "exact_threshold",
+      "lean_fragment": "def hanceTwentyFourCellAdmissible.{u} (lambda : ℝ) : Prop :=\n  ∃ (Ω : Type u) (m : MeasurableSpace Ω), Nonempty (@HanceTwentyFourCellModel lambda Ω m)\n\nuniverse u\n\n/-- The exact visibility threshold for preparation noncontextuality in the noisy 24-cell. -/\ndef wishpool_target_prop : Prop :=\n  ∀ lambda : ℝ, lambda ∈ Set.Icc (0 : ℝ) 1 →\n    (hanceTwentyFourCellAdmissible.{u} lambda ↔ lambda ≤ 1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e2e953cf63fca201355984fef14d100ac9377b6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the exact visibility range for a preparation-noncontextual model on all twenty-four preparations and all twelve binary questions. It includes attainment at one half and the operational collapse at zero.",
+      "credit": "Jonte R. Hance posed the question and proved the hexagon obstruction in arXiv:2609.10078v1. TrureTuring contributors proved the exact threshold in the fixed declaration HanceTwentyFourCellThreshold.result.",
+      "motivation": "Hance asks whether the additional preparation equivalences of the full 24-cell lower the visibility threshold of two thirds obtained from a hexagon.",
+      "statement": "Let $e_1,\\ldots,e_4$ be the standard basis of $\\mathbb{R}^4$. The 24-cell has vertex set\n$$V=\\{\\pm e_i:1\\le i\\le 4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.$$\nTake the 12 sharp binary questions along the directions $Q$ consisting of the four $e_i$ and the eight $s/2$ with $s_1=1$. At visibility $\\lambda\\in[0,1]$, the preparation indexed by $x\\in V$ has vector $\\lambda x$. Its outcome probability for $n\\in Q$ and $b\\in\\{-1,1\\}$ is\n$$p_\\lambda(b\\mid n,x)=\\frac{1+b\\lambda\\,n\\cdot x}{2}.$$\n\nA preparation-noncontextual model consists of a measurable space $\\Omega$, a probability measure $\\mu_x$ for each $x\\in V$, and measurable response functions $\\xi_{n,b}\\colon\\Omega\\to[0,1]$ satisfying\n$$\\xi_{n,+1}+\\xi_{n,-1}=1,\\qquad\n\\int_\\Omega \\xi_{n,b}\\,\\mathrm{d}\\mu_x=p_\\lambda(b\\mid n,x).$$\nFor every pair of probability weights $\\alpha,\\beta$ on $V$, if\n$$\\sum_{x\\in V}\\alpha_x p_\\lambda(b\\mid n,x)=\\sum_{x\\in V}\\beta_x p_\\lambda(b\\mid n,x)$$\nfor every $n\\in Q$ and $b\\in\\{-1,1\\}$, then $\\sum_{x\\in V}\\alpha_x\\mu_x=\\sum_{x\\in V}\\beta_x\\mu_x$ as measures.\n\nEstablish the exact threshold by proving that for every $\\lambda\\in[0,1]$, such a model exists if and only if $\\lambda\\le\\tfrac12$.",
+      "title": "Exact preparation-noncontextuality threshold for the 24-cell (Hance)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出覆盖全部二十四个顶点制备与十二个二值测量的制备非情境模型的精确可见度范围，其中包括二分之一处的可达性及可见度为零时的操作等价。",
+      "credit": "Jonte R. Hance 在 arXiv:2609.10078v1 中提出问题并证明六边形给出的上界。TrureTuring 贡献者在固定声明 HanceTwentyFourCellThreshold.result 中证明了精确阈值。",
+      "motivation": "Hance 由正六边形得到三分之二的可见度阈值，并在论文第 4 页询问完整 24 胞体的额外制备等价是否会降低这个阈值。",
+      "statement": "设 $e_1,\\ldots,e_4$ 为 $\\mathbb{R}^4$ 的标准基。24 胞体的顶点集为\n$$V=\\{\\pm e_i:1\\le i\\le 4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.$$\n用四个 $e_i$ 和满足 $s_1=1$ 的八个 $s/2$ 组成方向集 $Q$，沿每个方向取一个尖锐二值测量。可见度为 $\\lambda\\in[0,1]$ 时，标记为 $x\\in V$ 的制备对应向量 $\\lambda x$。对 $n\\in Q$ 和 $b\\in\\{-1,1\\}$，结果概率为\n$$p_\\lambda(b\\mid n,x)=\\frac{1+b\\lambda\\,n\\cdot x}{2}.$$\n\n制备非情境模型由一个可测空间 $\\Omega$、每个 $x\\in V$ 的概率测度 $\\mu_x$ 和可测响应函数 $\\xi_{n,b}\\colon\\Omega\\to[0,1]$ 组成，满足\n$$\\xi_{n,+1}+\\xi_{n,-1}=1,\\qquad\n\\int_\\Omega \\xi_{n,b}\\,\\mathrm{d}\\mu_x=p_\\lambda(b\\mid n,x).$$\n对 $V$ 上任意两组概率权重 $\\alpha,\\beta$，若每个 $n\\in Q$ 和 $b\\in\\{-1,1\\}$ 都满足\n$$\\sum_{x\\in V}\\alpha_x p_\\lambda(b\\mid n,x)=\\sum_{x\\in V}\\beta_x p_\\lambda(b\\mid n,x),$$\n则两种混合制备给出的本体测度相等，即 $\\sum_{x\\in V}\\alpha_x\\mu_x=\\sum_{x\\in V}\\beta_x\\mu_x$。\n\n确定精确阈值。证明对每个 $\\lambda\\in[0,1]$，存在这样的模型当且仅当 $\\lambda\\le\\tfrac12$。",
+      "title": "24 胞体制备非情境性的精确阈值（Hance）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072626-15B4-HanceTwentyFourCellPreparationThreshold",
+  "review_scope": {
+    "boundary_cases": "At zero all preparations have the same operational statistics, so every pair of probability mixtures requires equality of ontic measures. One half is attained and visibility one is included in the obstruction range.",
+    "correspondence": {
+      "conclusion": "The target asserts an if and only if for all allowed visibilities. It gives existence at and below one half and rules it out above one half.",
+      "correspondence": "The exact value one half answers the original comparison with two thirds. The definitions and quantified equivalence condition retain the full preparation scenario in the cited question.",
+      "definitions": "The paper’s three frames supply the vertices and twelve binary axes. The n-ball sharp effects and the contraction of preparations give the affine probabilities.",
+      "hypotheses": "Visibility is a real number from zero to one. Every vertex and both outcomes of every frame question are included, with arbitrary convex preparation mixtures and measurable stochastic response functions.",
+      "reviewer": "site-review-tck176-lVO6a05bMjvipprVbPaLf4bEU-iV0i5ti3d4",
+      "scope": "The result concerns preparation noncontextuality in the finite frame-question subtheory and its classical mixtures. The same paragraph separately poses measurement contextuality.",
+      "source_statement": "The first open clause after Eq. (2) on page 4 of arXiv:2609.10078v1 asks whether the full preparation equivalences lower the two-thirds hexagon threshold."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines the full model. Hance supplies the operational scenario and hexagon bound. The fixed TrureTuring theorem supplies the exact answer cited separately in the solution adapter.",
+    "domains": "Real four-dimensional coordinates describe the vertices and directions. The visibility is in the closed real unit interval, and existence uses measurable ontic carriers in the indicated arbitrary universe.",
+    "nonvacuity": "The visibility range contains the two endpoints and the interior threshold. There are twenty-four vertex indices and twelve question indices, and the equivalence condition applies to distinct antipodal midpoint preparations.",
+    "preparer": "site-publication-4e2e953cf63fca201355984fef14d100ac9377b6",
+    "reviewer": "site-review-tck176-lVO6a05bMjvipprVbPaLf4bEU-iV0i5ti3d4",
+    "source_sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1",
+    "target_digest": "84c8ee0a1719cdcd38c1e74038bab2019ef46259df76f4ac3d26b9e324a2837d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonte R. Hance"
+    ],
+    "locator": "arXiv:2609.10078v1. Printed and PDF p. 4, left column, “Polytopes, quasiprobabilities and contextuality,” paragraph beginning “The 24-cell subtheory is therefore preparation contextual” after Eq. (2). The clause reads “whether its further equivalences lower the threshold” (main.tex, line 182 in the archive).",
+    "path": "README.md",
+    "prior_credit": "Hance proves the hexagon obstruction above visibility 2/3 and asks whether the further preparation equivalences lower the threshold for the full 24-cell. TrureTuring’s D5.S3.QuantumContext.HanceTwentyFourCellThreshold.result proves the exact if-and-only-if threshold at 1161e97e2525bf5f234321685d4420c8c52f30a4, including attainment at 1/2.",
+    "revision": "4e2e953cf63fca201355984fef14d100ac9377b6",
+    "sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1"
+  },
+  "source_digest": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1",
+  "sources": {
+    "README.md": {
+      "sha256": "8ea9f0125d3a0b7950a3cc0f69a3900633291c3f0fb8ecbc54c670f90dc896b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators ENNReal NNReal\n\nabbrev HanceTwentyFourCellSigns := Bool × Bool × Bool × Bool\nabbrev HanceTwentyFourCellVertex := (Fin 4 × Bool) ⊕ HanceTwentyFourCellSigns\nabbrev HanceTwentyFourCellQuestion := Fin 4 ⊕ (Bool × Bool × Bool)\n\nnoncomputable def hanceTwentyFourCellSign (b : Bool) : ℝ := if b then 1 else -1\n\ndef hanceTwentyFourCellBits (s : HanceTwentyFourCellSigns) : Fin 4 → Bool :=\n  ![s.1, s.2.1, s.2.2.1, s.2.2.2]\n\nnoncomputable def hanceTwentyFourCellVertex : HanceTwentyFourCellVertex → Fin 4 → ℝ\n  | .inl (i, b), j => if i = j then hanceTwentyFourCellSign b else 0\n  | .inr s, j => hanceTwentyFourCellSign (hanceTwentyFourCellBits s j) / 2\n\nnoncomputable def hanceTwentyFourCellQuestion : HanceTwentyFourCellQuestion → Fin 4 → ℝ\n  | .inl i, j => if i = j then 1 else 0\n  | .inr s, j =>\n    ![(1 : ℝ) / 2, hanceTwentyFourCellSign s.1 / 2,\n      hanceTwentyFourCellSign s.2.1 / 2, hanceTwentyFourCellSign s.2.2 / 2] j\n\nnoncomputable def hanceTwentyFourCellDot (x y : Fin 4 → ℝ) : ℝ := ∑ i, x i * y i\n\nnoncomputable def hanceTwentyFourCellStatistics (lambda : ℝ)\n    (α : HanceTwentyFourCellVertex → ℝ≥0) (n : HanceTwentyFourCellQuestion) (b : Bool) : ℝ :=\n  ∑ x, (α x : ℝ) *\n    ((1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2)\n\nnoncomputable def hanceTwentyFourCellMixture {Ω : Type*} [MeasurableSpace Ω]\n    (α : HanceTwentyFourCellVertex → ℝ≥0) (μ : HanceTwentyFourCellVertex → Measure Ω) : Measure Ω :=\n  ∑ x, (α x : ℝ≥0∞) • μ x\n\nstructure HanceTwentyFourCellModel (lambda : ℝ) (Ω : Type*) [MeasurableSpace Ω] where\n  preparation : HanceTwentyFourCellVertex → Measure Ω\n  probability : ∀ x, IsProbabilityMeasure (preparation x)\n  response : HanceTwentyFourCellQuestion → Bool → Ω → ℝ\n  measurable : ∀ n b, Measurable (response n b)\n  nonnegative : ∀ n b ω, 0 ≤ response n b ω\n  normalized : ∀ n ω, response n true ω + response n false ω = 1\n  reproduce : ∀ x n b, ∫ ω, response n b ω ∂preparation x =\n    (1 + hanceTwentyFourCellSign b * lambda *\n      hanceTwentyFourCellDot (hanceTwentyFourCellQuestion n) (hanceTwentyFourCellVertex x)) / 2\n  noncontextual : ∀ α β : HanceTwentyFourCellVertex → ℝ≥0,\n    (∑ x, α x) = 1 → (∑ x, β x) = 1 →\n    (∀ n b, hanceTwentyFourCellStatistics lambda α n b =\n      hanceTwentyFourCellStatistics lambda β n b) →\n    hanceTwentyFourCellMixture α preparation = hanceTwentyFourCellMixture β preparation\n\ndef hanceTwentyFourCellAdmissible.{u} (lambda : ℝ) : Prop :=\n  ∃ (Ω : Type u) (m : MeasurableSpace Ω), Nonempty (@HanceTwentyFourCellModel lambda Ω m)\n\nuniverse u\n\n/-- The exact visibility threshold for preparation noncontextuality in the noisy 24-cell. -/\ndef wishpool_target_prop : Prop :=\n  ∀ lambda : ℝ, lambda ∈ Set.Icc (0 : ℝ) 1 →\n    (hanceTwentyFourCellAdmissible.{u} lambda ↔ lambda ≤ 1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "84c8ee0a1719cdcd38c1e74038bab2019ef46259df76f4ac3d26b9e324a2837d"
+  },
+  "target_id": "proposition"
+}
